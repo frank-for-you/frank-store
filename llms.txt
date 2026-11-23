@@ -39,4 +39,6 @@
 - [Guide: Windsurf and Cline rules files examples](https://store.frankfor.you/guides/windsurf-cline-rules-examples.html)
 - [Guide: Claude Code skills (SKILL.md) examples](https://store.frankfor.you/guides/claude-code-skills-examples.html)
 - [Guide: Aider CONVENTIONS.md and .aider.conf.yml examples](https://store.frankfor.you/guides/aider-conventions-examples.html)
+- [Guide: Run Claude Code in GitHub Actions safely](https://store.frankfor.you/guides/claude-code-github-actions-setup.html)
+- [Guide: Prompt injection defense for AI agents](https://store.frankfor.you/guides/ai-agent-prompt-injection-defense.html)
 - [Guide: Build your first MCP server (TypeScript and Python)](https://store.frankfor.you/guides/mcp-server-authoring.html)
