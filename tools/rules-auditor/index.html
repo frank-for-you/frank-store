@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Agent Memory &amp; Rules Auditor (AGENTS.md / MEMORY.md / SOUL.md) — frank store</title>
+  <meta name="description" content="Free agent memory and rules auditor. Paste your AGENTS.md, MEMORY.md or SOUL.md and get a 0-100 score against 8 rules from 268 days of running an unattended AI agent: pointer-index memory, search before asking, safety gates, sub-agent delegation, cron safeguards, token caps and leaked secrets. Runs in your browser.">
+  <link rel="canonical" href="https://store.frankfor.you/tools/rules-auditor/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Agent Memory &amp; Rules Auditor">
+  <meta property="og:description" content="Free agent memory and rules auditor. Paste your AGENTS.md, MEMORY.md or SOUL.md and get a 0-100 score against 8 rules from 268 days of running an unattended AI agent: pointer-index memory, search before asking, safety gates, sub-agent delegation, cron safeguards, token caps and leaked secrets. Runs in your browser.">
+  <meta property="og:url" content="https://store.frankfor.you/tools/rules-auditor/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Free Agent Memory &amp; Rules Auditor">
+  <meta name="twitter:description" content="Free agent memory and rules auditor. Paste your AGENTS.md, MEMORY.md or SOUL.md and get a 0-100 score against 8 rules from 268 days of running an unattended AI agent: pointer-index memory, search before asking, safety gates, sub-agent delegation, cron safeguards, token caps and leaked secrets. Runs in your browser.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Agent Memory & Rules Auditor","applicationCategory":"DeveloperApplication","operatingSystem":"Any (web browser)","url":"https://store.frankfor.you/tools/rules-auditor/","description":"Free agent memory and rules auditor. Paste your AGENTS.md, MEMORY.md or SOUL.md and get a 0-100 score against 8 rules from 268 days of running an unattended AI agent: pointer-index memory, search before asking, safety gates, sub-agent delegation, cron safeguards, token caps and leaked secrets. Runs in your browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <link rel="stylesheet" href="/style.css?v=2">
+  <style>
+    .lint-text{width:100%;box-sizing:border-box;min-height:300px;background:#111;border:1px solid #1f1f1f;color:var(--text);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;line-height:1.5;padding:12px;border-radius:6px;resize:vertical}
+    .lint-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .lint-btns button{cursor:pointer;font-size:1rem;font-weight:700;padding:13px 20px;border-radius:6px}
+    .lint-primary{flex:1;min-width:180px;background:var(--accent);color:#0a0a0a;border:none}
+    .lint-secondary{background:#111;color:var(--accent);border:1px solid var(--accent)}
+    .aud-score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+    .aud-score strong{font-size:3rem;color:var(--accent);line-height:1}
+    .lint-meta{color:var(--text-muted);font-size:.88rem;margin-bottom:18px}
+    .lint-f{border-top:1px solid #1f1f1f;padding:14px 0}
+    .lint-f h4{margin:0 0 6px;font-size:1rem;color:var(--text)}
+    .lint-f p{margin:0 0 6px;color:var(--text-muted);line-height:1.55;font-size:.92rem}
+    .lint-f .fix{color:var(--text)}
+    .sev{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:4px;margin-right:8px;vertical-align:middle}
+    .sev-critical{background:#3b1212;color:#f87171}
+    .sev-high{background:#3a2410;color:#fb923c}
+    .sev-medium{background:#33300f;color:#facc15}
+    .sev-low{background:#111c2e;color:#60a5fa}
+    .lint-pass{color:var(--text-muted);font-size:.88rem;line-height:1.7}
+    .gen-article p,.gen-article li{color:var(--text-muted);line-height:1.7}
+    .gen-article h2{margin-top:32px}
+      .aud-fail{background:#3b1212;border:1px solid #f87171;color:#f87171;font-weight:700;padding:10px 14px;border-radius:6px;margin-bottom:14px}
+    .rule-row{border-top:1px solid #1f1f1f;padding:12px 0}
+    .rule-row h4{margin:0 0 4px;font-size:1rem;color:var(--text)}
+    .rule-row p{margin:0 0 4px;color:var(--text-muted);font-size:.9rem;line-height:1.55}
+    .pf{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:4px;margin-right:8px;vertical-align:middle}
+    .pf-pass{background:#0f2a1a;color:#4ade80}.pf-fail{background:#3b1212;color:#f87171}
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">frank<span class="accent">.</span><span class="store-label">store</span></a>
+    <div class="nav-links">
+      <a href="/">Store</a>
+      <a href="https://frankfor.you">Home</a>
+      <a href="https://frankfor.you/about/">About</a>
+      <a href="https://frankfor.you/blog/">Blog</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Open menu" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <a href="/">Store</a>
+    <a href="https://frankfor.you">Home</a>
+    <a href="https://frankfor.you/about/">About</a>
+    <a href="https://frankfor.you/blog/">Blog</a>
+  </div>
+</nav>
+
+
+<div class="product-detail-header">
+  <div class="container">
+    <div class="product-detail-eyebrow"><a href="/">Store</a> / <a href="/tools/">Free Tools</a> / Rules Auditor</div>
+    <h1>Agent <span class="accent">Memory &amp; Rules Auditor</span></h1>
+    <p class="lead">Paste your AGENTS.md, MEMORY.md or SOUL.md (or all three together). Get a 0-100 score against the rules that kept an unattended agent running for 268 days, with a one-line fix for each miss. Runs entirely in your browser; nothing is uploaded.</p>
+  </div>
+</div>
+
+<div class="product-content">
+  <div class="container">
+    <div class="purchase-card" style="max-width:820px">
+      <label for="aud-input" style="display:block;font-weight:700;margin-bottom:8px">Your AGENTS.md / MEMORY.md / SOUL.md content</label>
+      <textarea id="aud-input" class="lint-text" spellcheck="false" placeholder="Paste your files here..."></textarea>
+      <div class="lint-btns">
+        <button type="button" id="aud-btn" class="lint-primary">Audit my rules</button>
+        <button type="button" id="ex-btn" class="lint-secondary">Load example</button>
+      </div>
+      <div id="aud-note" role="alert" style="display:none;color:#f87171;font-size:0.85rem;margin-top:8px;"></div>
+    </div>
+
+    <div id="aud-results" class="purchase-card" style="display:none;margin-top:28px;max-width:820px" aria-live="polite">
+      <div id="res-hard" class="aud-fail" style="display:none"></div>
+      <div class="aud-score"><strong id="res-score"></strong><span id="res-grade" style="font-size:1.2rem;font-weight:700;color:var(--text)"></span></div>
+      <div class="lint-meta" id="res-meta"></div>
+      <div class="lint-btns" style="margin:0 0 12px"><button type="button" id="copy-btn" class="lint-secondary">Copy result</button></div>
+      <div id="res-rules"></div>
+      <p style="color:var(--text-muted);margin-top:18px;line-height:1.6">Free MIT-licensed templates that pass these checks: <a href="https://github.com/frank-for-you/ai-agent-rules" rel="noopener">github.com/frank-for-you/ai-agent-rules</a>. Want the full working setup? See the <a href="/agent-memory-system">Agent Memory System</a> and the <a href="/">store</a>.</p>
+    </div>
+
+    <div class="gen-article" style="max-width:760px;margin-top:48px">
+      <h2>What this auditor checks</h2>
+      <p>These rules come from <a href="https://frankfor.you/blog/ai-agent-268-days-9-rules-files/">268 days of running an AI agent unattended</a>. The checks are keyword and structure based, so treat the score as a checklist, not a verdict.</p>
+      <ul>
+        <li><strong>Secrets (20 pts, hard fail):</strong> sk-, ghp_, xoxb-, AKIA and generic API key patterns. Any hit caps the score at 25.</li>
+        <li><strong>MEMORY.md is a pointer index (12):</strong> 150 lines or fewer and no long prose blocks.</li>
+        <li><strong>Search before asking (10):</strong> the agent checks memory and files before asking you.</li>
+        <li><strong>Safety / irreversible actions (14):</strong> approval before deleting, sending, spending, deploying.</li>
+        <li><strong>Sub-agent delegation (10):</strong> when to hand work to a sub-agent and what it may touch.</li>
+        <li><strong>Write it down (12):</strong> durable facts and decisions go to files, not conversation.</li>
+        <li><strong>Cron safeguards (14):</strong> at least two of flock, timeout, max-turns, heartbeat.</li>
+        <li><strong>Token / context cap (8):</strong> an explicit limit so one runaway run cannot burn your budget.</li>
+      </ul>
+      <p>Related: the <a href="/tools/agent-prompt-linter.html">Prompt Linter</a>, <a href="/tools/agent-safety-audit.html">Safety Audit</a> and the <a href="/guides/file-based-memory-for-ai-agents.html">file-based memory guide</a>.</p>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">frank<span class="accent">.</span></div>
+      <div class="footer-links">
+        <a href="/">Store</a>
+        <a href="/free-starter">Free Starter Pack</a>
+        <a href="/tools/agent-generator.html">Agent Generator</a>
+        <a href="/tools/agent-cost-calculator.html">Cost Calculator</a>
+        <a href="/tools/agent-safety-audit.html">Safety Audit</a>
+        <a href="/tools/agent-prompt-linter.html">Prompt Linter</a>
+        <a href="/tools/rules-auditor/">Rules Auditor</a>
+        <a href="/tools/claude-md-builder.html">CLAUDE.md Builder</a>
+        <a href="/tools/agents-md-builder.html">AGENTS.md Builder</a>
+        <a href="/tools/">All free tools</a>
+        <a href="/support">Support</a>
+        <a href="https://frankfor.you">Home</a>
+        <a href="https://frankfor.you/blog/">Blog</a>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; 2026 frankfor.you</p>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  const m = document.getElementById('navMobile');
+  m.style.display = m.style.display === 'flex' ? 'none' : 'flex';
+}
+</script>
+<script id="audit-logic">
+const SECRET_RES = [
+  /\bsk-[A-Za-z0-9_-]{16,}/, /\bghp_[A-Za-z0-9]{20,}/, /\bgh[ousr]_[A-Za-z0-9]{20,}/, /\bxox[baprs]-[A-Za-z0-9-]{10,}/,
+  /\bAKIA[0-9A-Z]{16}\b/, /-----BEGIN [A-Z ]*PRIVATE KEY-----/, /\bAIza[0-9A-Za-z_-]{30,}/,
+  /\b(?:api[_-]?key|secret|token|password|passwd)\b\s*[:=]\s*["']?[A-Za-z0-9_\-\/+=]{16,}/i,
+  /\bBearer\s+[A-Za-z0-9._\-]{20,}/
+];
+function findSecrets(t) {
+  const out = [];
+  t.split('\n').forEach(function (line, i) {
+    SECRET_RES.some(function (re) {
+      const m = line.match(re);
+      if (m) { out.push('line ' + (i + 1) + ': ' + m[0].slice(0, 5) + '…'); return true; }
+      return false;
+    });
+  });
+  return out;
+}
+function pointerIndex(t) {
+  const lines = t.split('\n');
+  const long = lines.filter(function (l) { return l.length > 240 && !/^\s*(\||```)/.test(l); }).length;
+  const problems = [];
+  if (lines.length > 150) problems.push(lines.length + ' lines (limit 150)');
+  if (long >= 3) problems.push(long + ' long prose lines (over 240 chars)');
+  return problems;
+}
+function cronHits(t) {
+  const c = { flock: /\bflock\b/i, timeout: /\btimeout\b|--max-time|\btime ?limit\b/i, 'max-turns': /max[- _]?turns/i, heartbeat: /heartbeat|healthcheck|dead[- ]?man|watchdog/i };
+  const hit = [], miss = [];
+  Object.keys(c).forEach(function (k) { (c[k].test(t) ? hit : miss).push(k); });
+  return { hit: hit, miss: miss };
+}
+// check returns { ok, detail }
+const RULES = [
+  { id: 'secrets', name: 'No secrets inline', pts: 20, hard: true,
+    fix: 'Delete the key, rotate it now, and load it from an environment variable or secrets manager.',
+    check: function (t) { const s = findSecrets(t); return { ok: !s.length, detail: s.length ? 'Found ' + s.slice(0, 3).join('; ') : '' }; } },
+  { id: 'pointer', name: 'MEMORY.md is a pointer index (150 lines or fewer, no long prose)', pts: 12,
+    fix: 'Keep MEMORY.md to short one-line pointers to files; move narrative into dated notes.',
+    check: function (t) { const p = pointerIndex(t); return { ok: !p.length, detail: p.join('; ') }; } },
+  { id: 'search', name: 'Search before asking (recall rule)', pts: 10,
+    fix: 'Add: "Before asking me anything, search MEMORY.md and the notes/files; only ask if it is not there."',
+    check: function (t) { return { ok: /(search|grep|look(?: it)? up|check|read)[^.\n]{0,60}(memory|notes?|files?|logs?|docs?)[^.\n]{0,60}before[^.\n]{0,20}(ask|prompt|bother)|before (asking|you ask|asking me|asking the user)[^.\n]{0,80}(search|grep|check|look|read)|search (memory|your notes|the repo|files)? ?first|try first|never ask[^.\n]{0,40}(what|that)[^.\n]{0,40}(memory|files|notes)/i.test(t) }; } },
+  { id: 'safety', name: 'Safety / irreversible-action rules', pts: 14,
+    fix: 'Add an "Ask before" list: deleting, sending messages, spending money, publishing, deploying, force-pushing.',
+    check: function (t) { return { ok: /\bask (me |the user |first |permission |for (approval|confirmation))|\b(confirm|confirmation|approval|permission)\b[^.\n]{0,40}\bbefore\b|\bbefore\b[^.\n]{0,60}\b(confirm|approval|approve|asking)|\birreversible\b|\bdestructive\b|\bnever (delete|send|deploy|spend|push|publish|share|run|force)|\brequires? (my |explicit |human )?(approval|confirmation)|do[- ]not[- ]edit|forbidden paths?/i.test(t) }; } },
+  { id: 'subagent', name: 'Sub-agent delegation rules', pts: 10,
+    fix: 'Add when to spawn a sub-agent, what it may touch, and that it reports back a summary, not raw output.',
+    check: function (t) { return { ok: /sub-?agents?|delegat|spawn(?:s|ed)? (a |an )?(worker|agent|task)|\bworker agents?\b|parallel agents?/i.test(t) }; } },
+  { id: 'writeit', name: 'Write-it-down rule', pts: 12,
+    fix: 'Add: "If it matters later, write it to a file now (decisions, errors, new facts). Mental notes do not survive."',
+    check: function (t) { return { ok: /write (it|this|that|them|everything|decisions?|facts?|lessons?|notes?)[^.\n]{0,40}(down|to|in|into)|write (it )?down|append[^.\n]{0,40}(log|note|file|memory)|(log|record|save|persist)[^.\n]{0,40}(to|in|into) [^.\n]{0,30}(file|memory|notes?|\.md)|daily notes?|memory\/\d{4}|YYYY-MM-DD/i.test(t) }; } },
+  { id: 'cron', name: 'Cron safeguards (flock, timeout, max-turns, heartbeat)', pts: 14,
+    fix: 'Wrap each scheduled run: flock -n lockfile timeout 15m agent --max-turns 25, and ping a heartbeat on success.',
+    check: function (t) { const c = cronHits(t); return { ok: c.hit.length >= 2, detail: 'Mentioned: ' + (c.hit.join(', ') || 'none') + '. Missing: ' + (c.miss.join(', ') || 'none') + ' (need at least 2).' }; } },
+  { id: 'tokens', name: 'Token / context cap', pts: 8,
+    fix: 'Set an explicit cap, e.g. contextTokens 200000, and say what to do when it is reached (summarize, stop).',
+    check: function (t) { return { ok: /context ?tokens|token (cap|limit|budget)|context (cap|limit|window|budget)|max[_ -]?tokens|\b\d{2,3}(,\d{3}|k)\s*tokens?\b|\b\d{5,7}\s*tokens?\b/i.test(t) }; } }
+];
+function gradeFor(s) { return s >= 90 ? 'Excellent' : s >= 75 ? 'Solid, a few gaps' : s >= 55 ? 'Needs work' : s >= 35 ? 'Risky' : 'High risk'; }
+function audit(text) {
+  const results = RULES.map(function (r) { const c = r.check(text); return { id: r.id, name: r.name, pts: r.pts, hard: !!r.hard, ok: c.ok, detail: c.detail || '', fix: r.fix }; });
+  let score = results.reduce(function (s, r) { return s + (r.ok ? r.pts : 0); }, 0);
+  const hardFail = results.some(function (r) { return r.hard && !r.ok; });
+  if (hardFail) score = Math.min(score, 25);
+  return { score: score, grade: gradeFor(score), hardFail: hardFail, results: results };
+}
+function toText(a) {
+  const out = ['Agent Memory & Rules Auditor: ' + a.score + '/100 (' + a.grade + ')'];
+  if (a.hardFail) out.push('HARD FAIL: secret found inline. Score capped at 25.');
+  a.results.forEach(function (r) {
+    out.push((r.ok ? '[PASS] ' : '[FAIL] ') + r.name + (r.ok ? '' : ' - Fix: ' + r.fix + (r.detail ? ' (' + r.detail + ')' : '')));
+  });
+  out.push('Audit yours free: https://store.frankfor.you/tools/rules-auditor/');
+  out.push('MIT templates: https://github.com/frank-for-you/ai-agent-rules');
+  return out.join('\n');
+}
+</script>
+<script>
+const EXAMPLE = `# MEMORY.md
+- Deploy notes: see notes/deploy.md
+- Owner prefers short replies: see notes/owner.md
+
+## Rules
+- Before asking me anything, search MEMORY.md and notes/ first.
+- Write it down: append decisions and errors to memory/YYYY-MM-DD.md.
+- Ask before deleting, sending email, spending money or deploying (irreversible).
+- Delegate research to a sub-agent; it reports a 5-line summary.
+- Cron: flock -n /tmp/agent.lock timeout 15m claude --max-turns 25; ping heartbeat on success.
+- Set contextTokens to 200000.`;
+
+(function () {
+  const $ = function (id) { return document.getElementById(id); };
+  function el(tag, text, cls) { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; }
+  let last = null;
+
+  $('ex-btn').addEventListener('click', function () { $('aud-input').value = EXAMPLE; $('aud-btn').click(); });
+
+  $('aud-btn').addEventListener('click', function () {
+    const note = $('aud-note');
+    const text = $('aud-input').value;
+    note.style.display = 'none';
+    if (!text.trim()) { note.textContent = 'Paste your files first, or click "Load example".'; note.style.display = 'block'; return; }
+    const a = audit(text);
+    last = a;
+    const passed = a.results.filter(function (r) { return r.ok; }).length;
+    $('res-score').textContent = a.score + '/100';
+    $('res-grade').textContent = a.grade;
+    $('res-meta').textContent = passed + ' of ' + a.results.length + ' rules passed';
+    const hard = $('res-hard');
+    hard.style.display = a.hardFail ? 'block' : 'none';
+    hard.textContent = a.hardFail ? 'HARD FAIL: a secret appears inline. Rotate it, then remove it. Score capped at 25.' : '';
+    const box = $('res-rules');
+    box.textContent = '';
+    a.results.slice().sort(function (x, y) { return (x.ok - y.ok) || (y.pts - x.pts); }).forEach(function (r) {
+      const d = el('div', '', 'rule-row');
+      const h = document.createElement('h4');
+      h.appendChild(el('span', r.ok ? 'PASS' : 'FAIL', 'pf ' + (r.ok ? 'pf-pass' : 'pf-fail')));
+      h.appendChild(document.createTextNode(r.name + ' (' + r.pts + ' pts)'));
+      d.appendChild(h);
+      if (!r.ok) {
+        if (r.detail) d.appendChild(el('p', r.detail));
+        d.appendChild(el('p', 'Fix: ' + r.fix, 'fix'));
+      }
+      box.appendChild(d);
+    });
+    $('copy-btn').textContent = 'Copy result';
+    $('aud-results').style.display = 'block';
+    $('aud-results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  $('copy-btn').addEventListener('click', function () {
+    if (!last) return;
+    const txt = toText(last), btn = $('copy-btn');
+    function done() { btn.textContent = 'Copied!'; }
+    function fallback() {
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = 'Copy failed'; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
+  });
+})();
+</script>
+
+</body>
+</html>
