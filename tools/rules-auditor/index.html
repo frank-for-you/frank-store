@@ -98,6 +98,13 @@
     </div>
 
     <div class="gen-article" style="max-width:760px;margin-top:48px">
+      <h2>Run it in your terminal</h2>
+      <p>Same checks and scoring, no install. Needs Node 18+. Add <code>--json</code> for machine output or <code>--min 70</code> to exit 1 in CI when the score is too low.</p>
+      <pre style="background:#111;border:1px solid #1f1f1f;border-radius:6px;padding:12px;overflow-x:auto"><code>curl -s https://store.frankfor.you/tools/rules-auditor/audit.js | node - AGENTS.md</code></pre>
+      <p>Or download <a href="/tools/rules-auditor/audit.js">audit.js</a> and run <code>node audit.js</code> to auto-detect AGENTS.md, CLAUDE.md, .cursorrules, .github/copilot-instructions.md and GEMINI.md in the current directory.</p>
+    </div>
+
+    <div class="gen-article" style="max-width:760px;margin-top:48px">
       <h2>What this auditor checks</h2>
       <p>These rules come from <a href="https://frankfor.you/blog/ai-agent-268-days-9-rules-files/">268 days of running an AI agent unattended</a>. The checks are keyword and structure based, so treat the score as a checklist, not a verdict.</p>
       <ul>
