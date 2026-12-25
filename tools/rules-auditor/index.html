@@ -42,6 +42,11 @@
     .rule-row p{margin:0 0 4px;color:var(--text-muted);font-size:.9rem;line-height:1.55}
     .pf{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:4px;margin-right:8px;vertical-align:middle}
     .pf-pass{background:#0f2a1a;color:#4ade80}.pf-fail{background:#3b1212;color:#f87171}
+      .badge-box{border-top:1px solid #1f1f1f;margin-top:18px;padding-top:16px}
+    .badge-box h3{margin:0 0 10px;font-size:1.05rem;color:var(--text)}
+    .badge-md{width:100%;box-sizing:border-box;background:#111;border:1px solid #1f1f1f;color:var(--text);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;padding:10px;border-radius:6px;resize:none}
+    .badge-box .lint-btns button,.badge-box .lint-btns a{font-size:.95rem;padding:10px 16px}
+    .badge-box a.lint-secondary{text-decoration:none;font-weight:700;border-radius:6px;display:inline-block}
   </style>
 </head>
 <body>
@@ -94,6 +99,15 @@
       <div class="lint-meta" id="res-meta"></div>
       <div class="lint-btns" style="margin:0 0 12px"><button type="button" id="copy-btn" class="lint-secondary">Copy result</button></div>
       <div id="res-rules"></div>
+      <div class="badge-box" id="badge-box">
+        <h3>Add this badge to your README</h3>
+        <p style="margin:0 0 10px"><img id="badge-img" alt="Agent rules score badge" height="20"></p>
+        <textarea id="badge-md" class="badge-md" rows="3" readonly aria-label="Badge markdown"></textarea>
+        <div class="lint-btns">
+          <button type="button" id="badge-copy" class="lint-secondary">Copy badge markdown</button>
+          <a id="badge-share" class="lint-secondary" href="#" target="_blank" rel="noopener">Share on Bluesky</a>
+        </div>
+      </div>
       <p style="color:var(--text-muted);margin-top:18px;line-height:1.6">Free MIT-licensed templates that pass these checks: <a href="https://github.com/frank-for-you/ai-agent-rules" rel="noopener">github.com/frank-for-you/ai-agent-rules</a>. Want the full working setup? See the <a href="/agent-memory-system">Agent Memory System</a> and the <a href="/">store</a>.</p>
     </div>
 
@@ -279,13 +293,17 @@ const EXAMPLE = `# MEMORY.md
       box.appendChild(d);
     });
     $('copy-btn').textContent = 'Copy result';
+    const sc = a.score, col = sc >= 75 ? 'brightgreen' : sc >= 60 ? 'yellow' : sc >= 40 ? 'orange' : 'red';
+    const burl = 'https://img.shields.io/badge/agent%20rules-' + sc + '%2F100-' + col;
+    $('badge-img').src = burl;
+    $('badge-md').value = '[![Agent rules: ' + sc + '/100](' + burl + ')](https://store.frankfor.you/tools/rules-auditor/)';
+    $('badge-copy').textContent = 'Copy badge markdown';
+    $('badge-share').href = 'https://bsky.app/intent/compose?text=' + encodeURIComponent('My AGENTS.md scored ' + sc + '/100 on the Rules Auditor. Free, runs in your browser: https://store.frankfor.you/tools/rules-auditor/');
     $('aud-results').style.display = 'block';
     $('aud-results').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  $('copy-btn').addEventListener('click', function () {
-    if (!last) return;
-    const txt = toText(last), btn = $('copy-btn');
+  function copyText(txt, btn, label) {
     function done() { btn.textContent = 'Copied!'; }
     function fallback() {
       const ta = document.createElement('textarea');
@@ -294,7 +312,9 @@ const EXAMPLE = `# MEMORY.md
       document.body.removeChild(ta);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
-  });
+  }
+  $('copy-btn').addEventListener('click', function () { if (last) copyText(toText(last), $('copy-btn')); });
+  $('badge-copy').addEventListener('click', function () { copyText($('badge-md').value, $('badge-copy')); });
 })();
 </script>
 

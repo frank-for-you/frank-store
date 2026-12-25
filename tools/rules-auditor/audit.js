@@ -73,6 +73,11 @@ function audit(text) {
   return { score: score, grade: gradeFor(score), hardFail: hardFail, results: results };
 }
 
+function badgeColor(s) { return s >= 75 ? 'brightgreen' : s >= 60 ? 'yellow' : s >= 40 ? 'orange' : 'red'; }
+function badgeMarkdown(s) {
+  return '[![Agent rules: ' + s + '/100](https://img.shields.io/badge/agent%20rules-' + s + '%2F100-' + badgeColor(s) + ')](https://store.frankfor.you/tools/rules-auditor/)';
+}
+
 const DEFAULT_FILES = ['AGENTS.md', 'CLAUDE.md', '.cursorrules', '.github/copilot-instructions.md', 'GEMINI.md'];
 const HELP = 'Usage: node audit.js [file...] [--json] [--min N] [--no-color]\n' +
   'With no files, audits AGENTS.md, CLAUDE.md, .cursorrules, .github/copilot-instructions.md, GEMINI.md found in the current directory.\n' +
@@ -122,7 +127,7 @@ function main() {
   const belowMin = lowest < o.min;
 
   if (o.json) {
-    console.log(JSON.stringify({ min: o.min, passed: !belowMin, reports: reports }, null, 2));
+    console.log(JSON.stringify({ min: o.min, passed: !belowMin, badge: badgeMarkdown(lowest), reports: reports }, null, 2));
   } else {
     reports.forEach(function (r) {
       const col = r.score >= 75 ? '32' : r.score >= 55 ? '33' : '31';
@@ -139,6 +144,7 @@ function main() {
     });
     if (o.min > 0) console.log(belowMin ? c('31', 'Below --min ' + o.min + ' (lowest score ' + lowest + ')') : c('32', 'All scores >= --min ' + o.min));
     console.log(c('2', 'Browser version: https://store.frankfor.you/tools/rules-auditor/'));
+    console.log('Badge: ' + badgeMarkdown(lowest));
   }
   return belowMin ? 1 : failed ? 2 : 0;
 }
